@@ -5,7 +5,7 @@
   const DESIGN = {
     width: 1200, height: 1800, paper: '#fbf8f0', ink: '#477ca4', photoGap: 24,
     sideMargin: 78, topMargin: 76, footerHeight: 185, border: '#e6dccd',
-    caption: 'A little moment', date: true, photoFit: 'cover'
+    caption: "Michelle's Golden Birthday", date: true, photoFit: 'cover'
   };
   const byId = id => document.getElementById(id);
   const screens = ['gate', 'home', 'capture', 'result'].map(byId);
