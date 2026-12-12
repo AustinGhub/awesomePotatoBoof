@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f4ee" />
+    <meta name="description" content="A little photobooth for making and sharing photo strips." />
+    <title>Bubby booth</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./password.config.js"></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="brand"><span class="brand-mark" aria-hidden="true">♡</span><span>Bubby booth</span></header>
+
+      <section id="gate" class="screen gate-screen" aria-labelledby="gate-title">
+        <div class="gate-art" aria-hidden="true"><span>✳</span><span>♡</span><span>✦</span></div>
+        <p class="eyebrow">A tiny keepsake maker</p>
+        <h1 id="gate-title">Come on in.</h1>
+        <p class="lede">A little photo strip is waiting for you.</p>
+        <form id="gate-form" class="gate-form">
+          <label class="sr-only" for="password">Password</label>
+          <input id="password" type="password" placeholder="Enter the password" autocomplete="current-password" required />
+          <button class="button button-primary" type="submit">Enter <span aria-hidden="true">→</span></button>
+          <p id="gate-error" class="error-message" role="alert" hidden>That password didn’t work. Try again.</p>
+        </form>
+        <p class="privacy-note">Your photos stay on this device.</p>
+      </section>
+
+      <section id="home" class="screen home-screen" aria-labelledby="home-title" hidden>
+        <div class="intro-copy"><p class="eyebrow">Your own little photobooth</p><h1 id="home-title">Make a memory.</h1><p class="lede">Two photos, one keepsake strip.</p></div>
+        <div class="preview-strip" aria-hidden="true"><div class="preview-photo"><span>♡</span></div><div class="preview-photo"><span>✦</span></div><p>made with love</p></div>
+        <div class="controls">
+          <fieldset class="countdown-field">
+            <legend>Countdown</legend>
+            <div class="countdown-options" role="radiogroup" aria-label="Countdown duration">
+              <label><input type="radio" name="countdown" value="3"><span>3<span class="unit">s</span></span></label>
+              <label><input type="radio" name="countdown" value="5"><span>5<span class="unit">s</span></span></label>
+              <label><input type="radio" name="countdown" value="7" checked><span>7<span class="unit">s</span></span></label>
+              <label><input type="radio" name="countdown" value="10"><span>10<span class="unit">s</span></span></label>
+            </div>
+          </fieldset>
+          <button id="start-button" class="button button-primary button-start" type="button">Start the booth <span aria-hidden="true">→</span></button>
+          <p class="hint">Find a little light, then get ready to smile.</p>
+        </div>
+      </section>
+
+      <section id="capture" class="screen capture-screen" aria-labelledby="capture-title" hidden>
+        <div class="capture-top"><p class="eyebrow">Your little moment</p><h1 id="capture-title">Look this way!</h1><p id="capture-status" class="lede" aria-live="polite">Getting the camera ready…</p></div>
+        <div class="camera-frame"><video id="camera" autoplay playsinline muted></video><div class="camera-vignette"></div><div id="countdown-overlay" class="countdown-overlay" aria-live="assertive" hidden><span id="countdown-number"></span></div><div id="shot-badge" class="shot-badge" hidden></div></div>
+        <p id="capture-error" class="error-message capture-error" role="alert" hidden></p>
+        <button id="cancel-button" class="button button-secondary" type="button">Cancel session</button>
+      </section>
+
+      <section id="result" class="screen result-screen" aria-labelledby="result-title" hidden>
+        <div class="result-heading"><p class="eyebrow">A keepsake to keep</p><h1 id="result-title">That’s a wrap.</h1><p class="lede">Your little strip is ready.</p></div>
+        <div class="strip-frame"><img id="strip-image" alt="Your finished two-photo photobooth strip" /></div>
+        <div class="result-actions"><a id="save-button" class="button button-primary" download="little-booth-strip.png">Save strip <span aria-hidden="true">↓</span></a><button id="share-button" class="button button-secondary" type="button">Share <span aria-hidden="true">↗</span></button><button id="again-button" class="button button-quiet" type="button">Start over</button></div>
+        <p id="share-status" class="hint" role="status" aria-live="polite"></p>
+      </section>
+
+      <footer class="site-footer"><span>made for the moments worth keeping</span></footer>
+    </main>
+    <canvas id="work-canvas" hidden></canvas>
+  </body>
+</html>
