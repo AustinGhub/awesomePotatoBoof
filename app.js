@@ -8,7 +8,7 @@
     caption: "Michelle's Golden Birthday", date: true, photoFit: 'cover',
     // 0 = left/top, 0.5 = centered, 1 = right/bottom. Applies when photoFit is 'cover'.
     // The first entry positions the top photo; the second positions the bottom photo.
-    photoPositions: [{ x: 0.5, y: 0.8 }, { x: 0.5, y: 0.5 }]
+    photoPositions: [{ x: 0.5, y: 0,5 }, { x: 0.5, y: 0.5 }]
   };
   const byId = id => document.getElementById(id);
   const screens = ['home', 'capture', 'result'].map(byId);
