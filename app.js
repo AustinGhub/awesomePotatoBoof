@@ -5,10 +5,13 @@
   const DESIGN = {
     width: 1200, height: 1800, paper: '#fbf8f0', ink: '#477ca4', photoGap: 24,
     sideMargin: 78, topMargin: 76, footerHeight: 185, border: '#e6dccd',
-    caption: "Michelle's Golden Birthday", date: true, photoFit: 'cover'
+    caption: "Michelle's Golden Birthday", date: true, photoFit: 'cover',
+    // 0 = left/top, 0.5 = centered, 1 = right/bottom. Applies when photoFit is 'cover'.
+    // The first entry positions the top photo; the second positions the bottom photo.
+    photoPositions: [{ x: 0.5, y: 1 }, { x: 0.5, y: 0.5 }]
   };
   const byId = id => document.getElementById(id);
-  const screens = ['gate', 'home', 'capture', 'result'].map(byId);
+  const screens = ['home', 'capture', 'result'].map(byId);
   const state = { stream: null, photos: [], stripUrl: null, timer: null, cancelWait: null, runToken: 0 };
   const video = byId('camera');
 
@@ -175,7 +178,12 @@
       } else {
         const scale = Math.max(width / image.width, photoHeight / image.height);
         const sw = width / scale, sh = photoHeight / scale;
-        ctx.drawImage(image, (image.width - sw) / 2, (image.height - sh) / 2, sw, sh, x, py, width, photoHeight);
+        const position = d.photoPositions?.[i] || { x: 0.5, y: 0.5 };
+        const positionX = Math.min(1, Math.max(0, position.x ?? 0.5));
+        const positionY = Math.min(1, Math.max(0, position.y ?? 0.5));
+        const sourceX = (image.width - sw) * positionX;
+        const sourceY = (image.height - sh) * positionY;
+        ctx.drawImage(image, sourceX, sourceY, sw, sh, x, py, width, photoHeight);
       }
     }
     ctx.save(); ctx.strokeStyle = d.ink; ctx.fillStyle = d.ink; ctx.lineWidth = 6; ctx.lineCap = 'round';
@@ -205,16 +213,6 @@
     return new Promise((resolve, reject) => { const image = new Image(); image.onload = () => resolve(image); image.onerror = () => reject(new Error('A captured photo could not be opened.')); image.src = url; });
   }
 
-  byId('gate-form').addEventListener('submit', event => {
-    event.preventDefault();
-    const configured = window.BOOTH_PASSWORD;
-    if (typeof configured !== 'string' || !configured) {
-      byId('gate-error').textContent = 'Add a password in password.config.js before using the booth.';
-      byId('gate-error').hidden = false; return;
-    }
-    if (byId('password').value === configured) { byId('gate-error').hidden = true; byId('password').value = ''; showScreen('home'); }
-    else { byId('gate-error').textContent = 'That password didn’t work. Try again.'; byId('gate-error').hidden = false; byId('password').select(); }
-  });
   byId('start-button').addEventListener('click', startSession);
   byId('cancel-button').addEventListener('click', () => { clearSession(); showScreen('home'); });
   byId('again-button').addEventListener('click', () => { clearSession(); showScreen('home'); });

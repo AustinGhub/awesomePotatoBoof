@@ -7,28 +7,13 @@
     <meta name="description" content="A little photobooth for making and sharing photo strips." />
     <title>Bubby booth</title>
     <link rel="stylesheet" href="./styles.css" />
-    <script src="./password.config.js"></script>
     <script src="./app.js" defer></script>
   </head>
   <body>
     <main class="app-shell">
       <header class="brand"><span class="brand-mark" aria-hidden="true">♡</span><span>Bubby booth</span></header>
 
-      <section id="gate" class="screen gate-screen" aria-labelledby="gate-title">
-        <div class="gate-art" aria-hidden="true"><span>✳</span><span>♡</span><span>✦</span></div>
-        <p class="eyebrow">A tiny keepsake maker</p>
-        <h1 id="gate-title">Come on in.</h1>
-        <p class="lede">A little photo strip is waiting for you.</p>
-        <form id="gate-form" class="gate-form">
-          <label class="sr-only" for="password">Password</label>
-          <input id="password" type="password" placeholder="Enter the password" autocomplete="current-password" required />
-          <button class="button button-primary" type="submit">Enter <span aria-hidden="true">→</span></button>
-          <p id="gate-error" class="error-message" role="alert" hidden>That password didn’t work. Try again.</p>
-        </form>
-        <p class="privacy-note">Your photos stay on this device.</p>
-      </section>
-
-      <section id="home" class="screen home-screen" aria-labelledby="home-title" hidden>
+      <section id="home" class="screen home-screen" aria-labelledby="home-title">
         <div class="intro-copy"><h1 id="home-title">Take two photos</h1><p class="lede">Choose a timer below.</p></div>
         <div class="preview-strip" aria-hidden="true"><div class="preview-photo"><span>♡</span></div><div class="preview-photo"><span>✦</span></div><p>made with love</p></div>
         <div class="controls">
